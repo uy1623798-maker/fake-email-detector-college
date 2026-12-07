@@ -8,3 +8,5 @@ joblib
 streamlit
 notebook
 nbclient
+google-auth-oauthlib
+requests

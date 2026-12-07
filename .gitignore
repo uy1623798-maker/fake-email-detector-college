@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 streamlit.log
 streamlit.err.log
+.streamlit/secrets.toml
