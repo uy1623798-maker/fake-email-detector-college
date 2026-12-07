@@ -68,6 +68,12 @@ with detect_tab:
                     st.error(f"Fake / Spam Email — confidence {confidence:.1%}")
                 else:
                     st.success(f"Legitimate Email — confidence {confidence:.1%}")
+                reasons = model_reasons(model, vectorizer, features, prediction)
+                if reasons:
+                    direction = "spam" if prediction else "legitimate"
+                    st.write(f"**Why the model leaned {direction}:** {', '.join(reasons)}")
+                else:
+                    st.write("**Why:** No strong matching words were found in the model's vocabulary.")
                 st.caption("Confidence is the model's estimated probability, not a safety guarantee. Never rely on this result alone for security decisions.")
 
 with gmail_tab:
