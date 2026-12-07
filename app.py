@@ -28,7 +28,6 @@ except (FileNotFoundError, ImportError) as error:
 
 best_row = results.sort_values("F1", ascending=False).iloc[0]
 st.title("Fake Email Detector")
-st.caption("A college project that classifies email text using TF-IDF and supervised learning.")
 
 with st.sidebar:
     st.header("Project information")
