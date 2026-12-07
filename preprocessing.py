@@ -4,17 +4,17 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-import nltk
-from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
 
 NLTK_DATA = Path(__file__).resolve().parent / "nltk_data"
-nltk.data.path.insert(0, str(NLTK_DATA))
 
 
 @lru_cache(maxsize=1)
 def _resources():
-    return set(stopwords.words("english")), PorterStemmer()
+    # Read the bundled NLTK English list directly so cloud runtimes need no corpus lookup.
+    english_file = NLTK_DATA / "corpora" / "stopwords" / "english"
+    words_to_ignore = set(english_file.read_text(encoding="utf-8").splitlines())
+    return words_to_ignore, PorterStemmer()
 
 
 def clean_email(text):
